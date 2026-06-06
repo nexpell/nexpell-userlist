@@ -1,0 +1,155 @@
+<!-- userlist_head -->
+<div class="head-boxes {class}">
+    <span class="head-boxes-head">{title}</span>
+    <h2 class="head-h2">
+        <span class="head-boxes-title">{title}</span>
+    </h2>
+    <p class="head-boxes-foot">{subtitle}</p>
+</div>
+<!-- END -->
+<!-- userlist_header -->
+<div class="card nx-userlist-card">
+    <div class="card-body">            
+        <table width="100%" cellpadding="2" cellspacing="0" border="0">
+          <tr>
+            <td>{sorter} <br><br> </td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>{page_link}</td>
+            <td align="right"><b>{gesamt}</b> {registered_users}</td>
+          </tr>
+        </table>            
+        <div class="table-responsive">
+            <table class="table nx-userlist-table">
+                <thead>
+                    <tr>
+                        <th><a class="title1link" href="index.php?site=userlist&amp;sort=username&amp;page={page}">{username}:</a></th>
+                        <th>{contact}:</th>
+                        <th><a class="title1link" href="index.php?site=userlist&amp;sort=homepage&amp;page={page}">{homepage}:</a></th>
+                        <th><a class="titlelink" href="index.php?site=userlist&amp;sort=lastlogin&amp;page={page}">{last_login}:</a></th>
+                        <th><a class="titlelink" href="index.php?site=userlist&amp;sort=registerdate&amp;page={page}">{registration}:</a></th>
+                    </tr>
+                </thead>
+            <tbody>
+<!-- END -->
+<!-- userlist_user -->
+                <tr>
+                    <td>{avatar} {username} {member}</td>
+                    <td>{email} {pm}</td>
+                    <td>{homepage}</td>
+                    <td>{login}</td>
+                    <td>{register}</td>
+                </tr>
+<!-- END -->
+<!-- userlist_footer -->
+            </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<!-- END -->
+
+
+<!-- userlist_useronline_head -->
+<div class="card nx-userlist-card">
+    <div class="card-body">
+        <ul class="list-group list-group-flush">
+<!-- END -->
+<!-- userlist_useronline_content -->
+            <li class="list-group-item nx-userlist-item d-flex align-items-center flex-wrap">
+                <img class="img-fluid avatar_small me-2" src="{avatar}" alt="Avatar">
+                <div class="flex-grow-1">
+                    {username}
+                </div>
+                <div>
+                    {statuspic}
+                </div>
+                <small class="w-100 mt-1">{last_active}</small>
+            </li>
+<!-- END -->
+<!-- userlist_useronline_foot -->
+        </ul>
+    </div>
+</div>
+<!-- END -->
+
+<!-- userlist_widget_lastregistered_head -->
+<div class="card nx-userlist-card">
+    <div class="card-body"> 
+        <ul class="list-group list-group-flush">
+<!-- END -->
+<!-- userlist_widget_lastregistered_content -->
+            <li class="list-group-item nx-userlist-item">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img class="img-fluid avatar_small" src="{avatar}">&nbsp; {username}
+                    </div>
+                    <div class="col-md-6 text-end">
+                        <span class="badge bg-secondary text-end">{register}</span>
+                    </div>
+                </div>   
+            </li>
+<!-- END -->
+<!-- userlist_widget_lastregistered_foot -->
+        </ul>
+    </div>
+</div>
+<!-- END -->
+
+
+
+<!-- userlist_widget_memberslist_head -->
+
+<div class="container">
+    <div class="card nx-userlist-card {card_class}">
+        <div class="card-body pb-0">
+            <h4 class="fw-bold mb-1 text-center">Memberlist</h4>
+            <p class="text-muted small mb-3 text-center">Alle Mitglieder</p>
+
+            <div class="row g-4 px-4 pb-4">
+
+
+<!-- END -->
+<!-- userlist_widget_memberslist_content -->
+
+                <div class="col-lg-4 col-md-6 d-flex align-items-stretch">
+                    <div class="team-member">
+
+                        <div class="member-img">
+                            <img src="{avatar}" alt="">
+
+                            <div class="social">
+                                {social_links}
+                            </div>
+                        </div>
+
+                        <div class="member-info">
+
+                            <h4>
+                                <a href="{profile}">
+                                    {username}
+                                </a>
+                            </h4>
+
+                            <div class="mb-2">
+                                <span class="badge bg-primary">{roles_badges}</span>
+                            </div>
+
+
+                            <span class="badge {online_badge_class} text-white px-3 py-2 rounded-pill">
+                                {online_text}
+                            </span>
+
+                        </div>
+                    </div>
+                </div>
+
+
+<!-- END -->
+<!-- userlist_widget_memberslist_foot -->
+            </div>
+        </div>
+    </div>
+</div>
+<!-- END -->

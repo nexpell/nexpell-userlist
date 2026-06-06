@@ -1,0 +1,8 @@
+{
+    "name": "UserList",
+    "slug": "userlist",
+    "version": "1.0.0",
+    "author": "Nexpell",
+    "description": "User directory and member listing",
+    "api_version": 1
+}
