@@ -117,7 +117,8 @@ $query = safe_query("
         COALESCE(up.member_tag, '') AS member_tag
     FROM users AS u
     LEFT JOIN plugins_userlist_profiles up ON up.userID = u.userID
-    WHERE u.userID IN (
+    WHERE u.is_active = 1
+      AND u.userID IN (
         SELECT userID FROM user_role_assignments WHERE roleID = 9
     )
     ORDER BY $orderBy

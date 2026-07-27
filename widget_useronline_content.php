@@ -126,7 +126,7 @@ $orderBy = match ($widgetSort) {
     default => 'lastlogin DESC',
 };
 
-$where = $showOnlyOnline ? "WHERE is_online = 1" : "";
+$where = $showOnlyOnline ? "WHERE is_active = 1 AND is_online = 1" : "WHERE is_active = 1";
 $onlineResult = safe_query("
     SELECT userID, username, registerdate, lastlogin, is_online
     FROM users
@@ -138,6 +138,7 @@ $onlineResult = safe_query("
 $registeredResult = safe_query("
     SELECT userID, username, registerdate, lastlogin, is_online
     FROM users
+    WHERE is_active = 1
     ORDER BY registerdate DESC
     LIMIT $maxUsers
 ");
@@ -181,7 +182,7 @@ while ($registeredResult && ($row = mysqli_fetch_assoc($registeredResult))) {
 }
 
 $totalUsers = 0;
-$totalResult = safe_query("SELECT COUNT(*) AS total_users, SUM(is_online = 1) AS total_online FROM users");
+$totalResult = safe_query("SELECT COUNT(*) AS total_users, SUM(is_online = 1) AS total_online FROM users WHERE is_active = 1");
 if ($totalResult && ($totalRow = mysqli_fetch_assoc($totalResult))) {
     $totalUsers = (int)($totalRow['total_users'] ?? 0);
     $totalOnline = (int)($totalRow['total_online'] ?? 0);

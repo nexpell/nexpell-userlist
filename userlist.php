@@ -81,7 +81,7 @@ while($r = mysqli_fetch_assoc($rolesResult)) {
 }
 
 // WHERE-Bedingungen
-$where = [];
+$where = ["u.is_active = 1"];
 $params = [];
 
 if($search !== '') {
@@ -184,7 +184,7 @@ $totalUsers = $stmtCount->get_result()->fetch_assoc()['total'];
 $totalPages = ceil($totalUsers / $perPage);
 
 // === Gesamtanzahl aller User ===
-$alle = safe_query("SELECT userID FROM users");
+$alle = safe_query("SELECT userID FROM users WHERE is_active = 1");
 $gesamt = mysqli_num_rows($alle);
 
 // === Gefilterte Anzahl ===
@@ -349,11 +349,13 @@ if ($totalPages > 1) {
     $baseUrl = rtrim($baseUrl, '/') . '/';
 
     // Pagination aus der zentralen Klasse
+    echo '<div class="mt-4">';
     echo $tpl->renderPagination(
         $baseUrl,
         $page,
         $totalPages,
         'page'
     );
+    echo '</div>';
 }
 

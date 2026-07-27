@@ -61,7 +61,7 @@ $groupsResult = safe_query("
     SELECT DISTINCT p.squad_name
     FROM users u
     INNER JOIN plugins_userlist_profiles p ON p.userID = u.userID
-    WHERE p.squad_name <> ''
+    WHERE u.is_active = 1 AND p.squad_name <> ''
     ORDER BY p.squad_name ASC
 ");
 $availableGroups = [];
@@ -73,7 +73,7 @@ while ($groupsResult && ($row = mysqli_fetch_assoc($groupsResult))) {
 }
 ksort($availableGroups, SORT_NATURAL | SORT_FLAG_CASE);
 
-$where = [];
+$where = ["u.is_active = 1"];
 $params = [];
 $where[] = "p.squad_name <> ''";
 if ($search !== '') {

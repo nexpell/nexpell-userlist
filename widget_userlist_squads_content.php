@@ -63,6 +63,7 @@ $res = safe_query("
     LEFT JOIN plugins_userlist_profiles p ON p.userID = u.userID
     LEFT JOIN user_role_assignments ura ON ura.userID = u.userID
     LEFT JOIN user_roles r ON r.roleID = ura.roleID
+    WHERE u.is_active = 1
     GROUP BY u.userID
     ORDER BY squad_name ASC, p.member_status DESC, u.username ASC
     LIMIT " . (int)$limit
